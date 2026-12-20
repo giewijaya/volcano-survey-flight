@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberline Survey — volcano flight game</title>
+<meta name="description" content="Fly a twin-float survey plane over a volcanic island: thread scan rings, drop sensor pods on glowing vents, ride thermals, dodge ash plumes and land at dusk.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Emberline Survey flight game canvas"></canvas>
+
+  <section id="menu" class="overlay">
+    <div class="card">
+      <p class="eyebrow">Volcano survey flight · three sectors · one island</p>
+      <h1>EMBERLINE<br><span>SURVEY</span></h1>
+      <p class="lede">Pilot the twin-float survey plane <strong>Emberline</strong> over a waking
+        volcano. Thread amber <strong>scan rings</strong>, drop <strong>sensor pods</strong> onto
+        glowing vents with the landing reticle, ride <strong>thermals</strong> for charge, skirt
+        <strong>ash plumes</strong> and obsidian spires — then centre up and land.</p>
+      <div class="sectors">
+        <article><h2>1 · Caldera Rim</h2><p>Morning over the crater lake. Learn the rings and the drop reticle.</p></article>
+        <article><h2>2 · Ash Coast</h2><p>Crosswinds and thicker ash. Your hull starts to matter.</p></article>
+        <article><h2>3 · Obsidian Dusk</h2><p>Last light, black glass fields, dense spires, runway home.</p></article>
+      </div>
+      <div class="controls">
+        <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> bank</span>
+        <span><kbd>W</kbd><kbd>S</kbd> / <kbd>↑</kbd><kbd>↓</kbd> climb · dive</span>
+        <span><kbd>Shift</kbd> boost</span>
+        <span><kbd>Space</kbd> drop sensor</span>
+        <span><kbd>Ctrl</kbd> brake</span>
+        <span>Mouse steers · click drops</span>
+        <span><kbd>P</kbd> pause</span><span><kbd>M</kbd> mute</span><span><kbd>R</kbd> restart</span>
+      </div>
+      <button id="startBtn" type="button">▶ &nbsp;Start Sector 1 — Caldera Rim</button>
+      <p class="fine">Seeded island: add <code>?seed=42</code> for a different route layout.
+        Touch: drag to steer, tap DROP.</p>
+    </div>
+  </section>
+
+  <section id="endcard" class="overlay hidden">
+    <div class="card narrow">
+      <p class="eyebrow" id="endEyebrow">Sector complete</p>
+      <h1 id="endTitle">Touchdown</h1>
+      <div id="endStats" class="stats"></div>
+      <button id="nextBtn" type="button">Continue</button>
+      <button id="retryBtn" type="button" class="ghost">Replay sector</button>
+    </div>
+  </section>
+
+  <div id="touch" class="hidden">
+    <button id="dropBtn" type="button">⬢ DROP</button>
+    <button id="boostBtn" type="button">BOOST</button>
+  </div>
+  <div id="paused" class="hidden">⏸ Paused — press P to resume</div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
